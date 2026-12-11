@@ -23,7 +23,7 @@
                             <img
                                 src="{{ asset('logo.png') }}"
                                 alt="Drivers United logo"
-                                style="width: 100% !important; height: 100% !important; object-fit: contain; display: block;"
+                                style="width: 100% !important; height: 100% !important; object-fit: contain; display: block; background: #163E64; padding: 0.1rem; border-radius: 0.8rem;"
                                 class="drop-shadow-[0_8px_16px_rgba(15,23,42,0.18)]"
                             />
                         </div>
