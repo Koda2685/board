@@ -13,17 +13,17 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-4">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-[#163E64]/10">
-                <div class="p-6 text-[#163E64]">
+            <div class="overflow-hidden rounded-xl bg-[#163E64] shadow-[0_12px_30px_rgba(22,62,100,0.12)] ring-1 ring-[#163E64]/10 sm:rounded-lg">
+                <div class="p-6 text-white">
                     {{ __('Welcome, admin. Governance and platform controls are available.') }}
                 </div>
             </div>
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-[#163E64]/10">
-                <div class="p-6 space-y-3 text-[#163E64]">
-                    <h3 class="font-semibold text-lg">{{ __('Governance Console') }}</h3>
+            <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-[#163E64]/10 sm:rounded-lg">
+                <div class="space-y-3 p-6 text-[#163E64]">
+                    <h3 class="text-lg font-semibold">{{ __('Governance Console') }}</h3>
                     <p class="text-sm text-slate-600">{{ __('Use the read-only governance UI to review documents and their audit records.') }}</p>
-                    <a href="{{ route('admin.governance-documents.index') }}" class="inline-flex items-center rounded-md bg-[#163E64] px-4 py-2 text-sm font-semibold text-white hover:bg-[#112f4d]">
+                    <a href="{{ route('admin.governance-documents.index') }}" class="inline-flex items-center rounded-md bg-[#FFD000] px-4 py-2 text-sm font-bold text-[#163E64] shadow-[0_10px_20px_rgba(255,208,0,0.2)] transition hover:bg-[#ffe04a]">
                         {{ __('Open Read-Only Governance View') }}
                     </a>
                 </div>

@@ -13,9 +13,9 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="rounded-lg border border-[#163E64]/15 bg-[#163E64]/5 p-4 text-sm text-[#163E64]">
-                <p class="mb-1 text-xs font-semibold uppercase tracking-wide text-[#163E64]">{{ __('Overview guide') }}</p>
-                <p>{{ __('This overview is read-only. Use the search and filters to narrow documents by title, reference, category, document type, or status. The consolidated report brings related resolutions, minutes, and supporting documents together in one place.') }}</p>
+            <div class="rounded-xl border border-[#163E64]/15 bg-[#163E64] p-4 text-sm text-white shadow-[0_12px_30px_rgba(22,62,100,0.14)]">
+                <p class="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#FFD000]">{{ __('Overview guide') }}</p>
+                <p class="text-white/90">{{ __('This overview is read-only. Use the search and filters to narrow documents by title, reference, category, document type, or status. The consolidated report brings related resolutions, minutes, and supporting documents together in one place.') }}</p>
             </div>
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
@@ -57,10 +57,10 @@
                         </div>
 
                         <div class="md:col-span-5 flex flex-col gap-2 sm:flex-row sm:items-end">
-                            <button type="submit" class="inline-flex items-center justify-center rounded-md bg-[#163E64] px-3 py-2 text-sm font-semibold text-white hover:bg-[#112f4d]">
+                            <button type="submit" class="inline-flex items-center justify-center rounded-md bg-[#FFD000] px-3 py-2 text-sm font-bold text-[#163E64] shadow-[0_10px_20px_rgba(255,208,0,0.25)] transition hover:bg-[#ffe04a]">
                                 {{ __('Apply Filters') }}
                             </button>
-                            <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+                            <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center rounded-md border border-[#163E64]/20 bg-white px-3 py-2 text-sm font-semibold text-[#163E64] hover:bg-slate-50">
                                 {{ __('Clear') }}
                             </a>
                         </div>
