@@ -10,30 +10,30 @@
         @endif
     </head>
     <body class="min-h-screen antialiased">
-        <div class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(255,208,0,0.2),transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(22,62,100,0.35),transparent_32%),linear-gradient(180deg,_#163E64_0%,_#102d4b_100%)]">
-            <header class="mx-auto max-w-6xl px-6 pt-0 pb-0">
-                <div class="mb-0 flex items-center justify-between gap-2">
-                    <div class="-mt-2 mt-1 flex flex-col items-center leading-none">
-                        <div class="flex h-24 w-24 items-center justify-center rounded-[1.15rem] bg-[#163E64] p-2 shadow-[0_12px_26px_rgba(22,62,100,0.25)] ring-2 ring-[#FFD000]/70">
+        <div class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(255,208,0,0.18),transparent_24%),linear-gradient(180deg,_#edf5ff_0%,_#f8fafc_100%)]">
+            <header class="bg-[#163E64] shadow-[0_10px_24px_rgba(22,62,100,0.18)]">
+                <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20">
                             <img
                                 src="{{ asset('logo.png') }}"
                                 alt="Drivers United logo"
-                                style="width: 100% !important; height: 100% !important; object-fit: contain; display: block; background: #163E64; padding: 0.1rem; border-radius: 0.8rem;"
-                                class="drop-shadow-[0_8px_16px_rgba(15,23,42,0.18)]"
+                                style="width: 80% !important; height: 80% !important; object-fit: contain; display: block; background: transparent;"
+                                class="drop-shadow-[0_4px_10px_rgba(0,0,0,0.12)]"
                             />
                         </div>
-                        <div class="mt-0 text-center leading-none">
-                            <p class="text-[0.52rem] font-semibold uppercase tracking-[0.22em] text-[#163E64]">Drivers United</p>
-                            <h1 class="text-base font-bold text-[#163E64]">Governance</h1>
+                        <div class="leading-none text-white">
+                            <p class="text-[0.52rem] font-semibold uppercase tracking-[0.22em] text-white/90">Drivers United</p>
+                            <h1 class="text-base font-bold text-white">Governance</h1>
                         </div>
                     </div>
 
                     @if (Route::has('login'))
                         <nav class="ml-auto flex items-center gap-3">
-                            <a href="{{ route('login') }}" class="brand-button-secondary">Log in</a>
+                            <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10">Log in</a>
 
                             @if (Route::has('register'))
-                                <a href="{{ route('register') }}" class="brand-button-primary">Register</a>
+                                <a href="{{ route('register') }}" class="inline-flex items-center justify-center rounded-full bg-[#FFD000] px-4 py-2 text-sm font-bold text-[#163E64] shadow-[0_10px_22px_rgba(255,208,0,0.35)] transition hover:-translate-y-0.5">Register</a>
                             @endif
                         </nav>
                     @endif
