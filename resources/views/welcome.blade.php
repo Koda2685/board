@@ -102,7 +102,7 @@
                                         <p class="mt-2 text-2xl font-bold text-white">9</p>
                                     </div>
                                     <div class="rounded-2xl bg-[#FFD000]/15 p-4 ring-1 ring-[#FFD000]/20">
-                                        <p class="text-xs uppercase tracking-[0.2em] text-[#FFD000]">Supporting files</p>
+                                        <p class="text-xs uppercase tracking-[0.2em] text-[#163E64]">Supporting files</p>
                                         <p class="mt-2 text-2xl font-bold text-[#163E64]">27</p>
                                     </div>
                                 </div>

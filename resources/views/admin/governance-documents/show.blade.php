@@ -10,26 +10,26 @@
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 space-y-3 text-sm text-gray-900">
-                    <h3 class="text-lg font-semibold">{{ $document->title }}</h3>
-                    <p><span class="font-medium">{{ __('Reference:') }}</span> {{ $document->reference_no ?? '-' }}</p>
-                    <p><span class="font-medium">{{ __('Type:') }}</span> {{ $document->document_type ?? '-' }}</p>
-                    <p><span class="font-medium">{{ __('Category:') }}</span> {{ $document->category ?? '-' }}</p>
-                    <p><span class="font-medium">{{ __('Status:') }}</span> {{ $document->status ?? '-' }}</p>
-                    <p><span class="font-medium">{{ __('Version:') }}</span> {{ $document->version ?? '-' }}</p>
-                    <p><span class="font-medium">{{ __('Uploader:') }}</span> {{ $document->uploader?->name ?? '-' }}</p>
-                    <p><span class="font-medium">{{ __('Issued:') }}</span> {{ optional($document->issued_at)?->format('Y-m-d H:i') ?? '-' }}</p>
-                    <p><span class="font-medium">{{ __('Effective:') }}</span> {{ optional($document->effective_at)?->format('Y-m-d H:i') ?? '-' }}</p>
-                    <p><span class="font-medium">{{ __('Expires:') }}</span> {{ optional($document->expires_at)?->format('Y-m-d H:i') ?? '-' }}</p>
-                    <p><span class="font-medium">{{ __('Attachment:') }}</span>
+            <div class="overflow-hidden rounded-xl bg-[#163E64] shadow-[0_12px_30px_rgba(22,62,100,0.12)] sm:rounded-lg">
+                <div class="space-y-3 p-6 text-sm text-white">
+                    <h3 class="text-lg font-semibold text-[#FFD000]">{{ $document->title }}</h3>
+                    <p><span class="font-medium text-white/80">{{ __('Reference:') }}</span> <span class="text-white">{{ $document->reference_no ?? '-' }}</span></p>
+                    <p><span class="font-medium text-white/80">{{ __('Type:') }}</span> <span class="text-white">{{ $document->document_type ?? '-' }}</span></p>
+                    <p><span class="font-medium text-white/80">{{ __('Category:') }}</span> <span class="text-white">{{ $document->category ?? '-' }}</span></p>
+                    <p><span class="font-medium text-white/80">{{ __('Status:') }}</span> <span class="text-white">{{ $document->status ?? '-' }}</span></p>
+                    <p><span class="font-medium text-white/80">{{ __('Version:') }}</span> <span class="text-white">{{ $document->version ?? '-' }}</span></p>
+                    <p><span class="font-medium text-white/80">{{ __('Uploader:') }}</span> <span class="text-white">{{ $document->uploader?->name ?? '-' }}</span></p>
+                    <p><span class="font-medium text-white/80">{{ __('Issued:') }}</span> <span class="text-white">{{ optional($document->issued_at)?->format('Y-m-d H:i') ?? '-' }}</span></p>
+                    <p><span class="font-medium text-white/80">{{ __('Effective:') }}</span> <span class="text-white">{{ optional($document->effective_at)?->format('Y-m-d H:i') ?? '-' }}</span></p>
+                    <p><span class="font-medium text-white/80">{{ __('Expires:') }}</span> <span class="text-white">{{ optional($document->expires_at)?->format('Y-m-d H:i') ?? '-' }}</span></p>
+                    <p><span class="font-medium text-white/80">{{ __('Attachment:') }}</span>
                         @if ($document->file_path && Storage::disk('private')->exists($document->file_path))
-                            <a href="{{ route('admin.governance-documents.viewer', $document) }}" class="text-[#163E64] hover:underline">{{ basename($document->file_path) }}</a>
+                            <a href="{{ route('admin.governance-documents.viewer', $document) }}" class="text-[#FFD000] underline hover:text-[#ffe04a]">{{ basename($document->file_path) }}</a>
                         @else
-                            {{ __('No attachment uploaded') }}
+                            <span class="text-white/90">{{ __('No attachment uploaded') }}</span>
                         @endif
                     </p>
-                    <p><span class="font-medium">{{ __('Notes:') }}</span> {{ $document->notes ?? '-' }}</p>
+                    <p><span class="font-medium text-white/80">{{ __('Notes:') }}</span> <span class="text-white">{{ $document->notes ?? '-' }}</span></p>
                 </div>
             </div>
 
@@ -90,7 +90,7 @@
                         </div>
 
                         <div class="flex justify-end">
-                            <button type="submit" class="inline-flex items-center rounded-lg border border-[#163E64] bg-[#163E64] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#163E64]/20 transition hover:bg-[#112f4d] focus:outline-none focus:ring-4 focus:ring-[#FFD000]/40">
+                            <button type="submit" class="inline-flex items-center rounded-lg border border-[#FFD000] bg-[#FFD000] px-5 py-3 text-sm font-bold text-[#163E64] shadow-md shadow-[#FFD000]/20 transition hover:bg-[#ffe04a] focus:outline-none focus:ring-4 focus:ring-[#FFD000]/40">
                                 {{ __('Save changes') }}
                             </button>
                         </div>

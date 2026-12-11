@@ -10,8 +10,9 @@
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-4">
-            <div class="bg-[#F3F8FC] border border-[#163E64]/15 text-[#163E64] rounded-lg p-4 text-sm">
-                {{ __('Read-only view: create, update, and delete actions are intentionally disabled.') }}
+            <div class="rounded-lg border border-[#163E64]/15 bg-[#163E64] p-4 text-sm text-white shadow-[0_12px_30px_rgba(22,62,100,0.12)]">
+                <span class="mb-1 block text-xs font-semibold uppercase tracking-[0.18em] text-[#FFD000]">{{ __('Read only') }}</span>
+                <p class="text-white/90">{{ __('Read-only view: create, update, and delete actions are intentionally disabled.') }}</p>
             </div>
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
@@ -53,10 +54,10 @@
                         </div>
 
                         <div class="md:col-span-5 flex gap-2">
-                            <button type="submit" class="inline-flex items-center rounded-md bg-[#163E64] px-4 py-2 text-sm font-semibold text-white hover:bg-[#112f4d]">
+                            <button type="submit" class="inline-flex items-center rounded-md bg-[#FFD000] px-4 py-2 text-sm font-bold text-[#163E64] shadow-[0_10px_20px_rgba(255,208,0,0.2)] transition hover:bg-[#ffe04a]">
                                 {{ __('Apply Filters') }}
                             </button>
-                            <a href="{{ route('admin.governance-documents.index') }}" class="inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+                            <a href="{{ route('admin.governance-documents.index') }}" class="inline-flex items-center rounded-md border border-[#163E64]/20 bg-white px-4 py-2 text-sm font-semibold text-[#163E64] hover:bg-slate-50">
                                 {{ __('Clear') }}
                             </a>
                         </div>
