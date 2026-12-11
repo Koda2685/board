@@ -19,11 +19,11 @@
             <div class="mx-auto w-full max-w-5xl">
                 <div class="mb-0 flex items-center justify-center">
                     <a href="/" class="-mt-2 mt-1 flex flex-col items-center gap-0 text-center leading-none">
-                        <div class="flex h-24 w-24 items-center justify-center rounded-[1.15rem] bg-[#163E64] p-2 shadow-[0_12px_26px_rgba(22,62,100,0.25)] ring-2 ring-[#FFD000]/70">
+                        <div class="flex h-24 w-24 items-center justify-center">
                             <img
                                 src="{{ asset('logo.png') }}"
                                 alt="Drivers United logo"
-                                style="width: 100% !important; height: 100% !important; object-fit: contain; display: block; background: #163E64; padding: 0.1rem; border-radius: 0.8rem;"
+                                style="width: 100% !important; height: 100% !important; object-fit: contain; display: block; background: transparent;"
                                 class="drop-shadow-[0_8px_16px_rgba(15,23,42,0.18)]"
                             />
                         </div>
