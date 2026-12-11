@@ -24,25 +24,25 @@
 
                         <div>
                             <label for="admin-user-name" class="block text-sm font-medium text-gray-700">{{ __('Name') }}</label>
-                            <input id="admin-user-name" name="name" type="text" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+                            <input id="admin-user-name" name="name" type="text" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]" />
                         </div>
 
                         <div>
                             <label for="admin-user-email" class="block text-sm font-medium text-gray-700">{{ __('Email') }}</label>
-                            <input id="admin-user-email" name="email" type="email" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+                            <input id="admin-user-email" name="email" type="email" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]" />
                         </div>
 
                         <div>
                             <label for="admin-user-password" class="block text-sm font-medium text-gray-700">{{ __('Password') }}</label>
-                            <input id="admin-user-password" name="password" type="password" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+                            <input id="admin-user-password" name="password" type="password" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]" />
                         </div>
 
                         <div>
                             <label for="admin-user-password-confirmation" class="block text-sm font-medium text-gray-700">{{ __('Confirm Password') }}</label>
-                            <input id="admin-user-password-confirmation" name="password_confirmation" type="password" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+                            <input id="admin-user-password-confirmation" name="password_confirmation" type="password" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]" />
                         </div>
 
-                        <button type="submit" class="inline-flex items-center rounded-lg border border-indigo-700 bg-indigo-600 px-5 py-3 text-sm font-bold text-black shadow-md shadow-indigo-200 transition hover:bg-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-200">
+                        <button type="submit" class="inline-flex items-center rounded-lg border border-[#163E64] bg-[#163E64] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#163E64]/20 transition hover:bg-[#112f4d] focus:outline-none focus:ring-4 focus:ring-[#FFD000]/40">
                             {{ __('Create Admin User') }}
                         </button>
                     </form>

@@ -4,13 +4,13 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ __('Governance Documents') }}
             </h2>
-            <a href="{{ route('admin.dashboard') }}" class="text-sm text-blue-600 hover:underline">{{ __('Back to Admin Dashboard') }}</a>
+            <a href="{{ route('admin.dashboard') }}" class="text-sm text-[#163E64] hover:underline">{{ __('Back to Admin Dashboard') }}</a>
         </div>
     </x-slot>
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-4">
-            <div class="bg-blue-50 border border-blue-200 text-blue-900 rounded-lg p-4 text-sm">
+            <div class="bg-[#F3F8FC] border border-[#163E64]/15 text-[#163E64] rounded-lg p-4 text-sm">
                 {{ __('Read-only view: create, update, and delete actions are intentionally disabled.') }}
             </div>
 
@@ -19,12 +19,12 @@
                     <form method="GET" action="{{ route('admin.governance-documents.index') }}" class="grid grid-cols-1 gap-3 md:grid-cols-5">
                         <div class="md:col-span-2">
                             <label for="admin-search" class="block text-sm font-medium text-gray-700">{{ __('Search') }}</label>
-                            <input id="admin-search" name="q" type="text" value="{{ request('q') }}" placeholder="Search title, reference, notes" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+                            <input id="admin-search" name="q" type="text" value="{{ request('q') }}" placeholder="Search title, reference, notes" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]" />
                         </div>
 
                         <div>
                             <label for="admin-category" class="block text-sm font-medium text-gray-700">{{ __('Category') }}</label>
-                            <select id="admin-category" name="category" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <select id="admin-category" name="category" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                 <option value="">{{ __('All categories') }}</option>
                                 @foreach (App\Models\GovernanceDocument::allowedCategories() as $category)
                                     <option value="{{ $category }}" @selected(request('category') === $category)>{{ $category }}</option>
@@ -34,7 +34,7 @@
 
                         <div>
                             <label for="admin-status" class="block text-sm font-medium text-gray-700">{{ __('Status') }}</label>
-                            <select id="admin-status" name="status" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <select id="admin-status" name="status" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                 <option value="">{{ __('All statuses') }}</option>
                                 @foreach (['draft', 'active', 'archived', 'expired'] as $status)
                                     <option value="{{ $status }}" @selected(request('status') === $status)>{{ $status }}</option>
@@ -44,7 +44,7 @@
 
                         <div>
                             <label for="admin-type" class="block text-sm font-medium text-gray-700">{{ __('Type') }}</label>
-                            <select id="admin-type" name="document_type" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <select id="admin-type" name="document_type" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                 <option value="">{{ __('All types') }}</option>
                                 @foreach (['policy', 'regulation', 'minutes', 'resolution', 'communication', 'special_resolution', 'board_reviewed'] as $documentType)
                                     <option value="{{ $documentType }}" @selected(request('document_type') === $documentType)>{{ $documentType === 'board_reviewed' ? 'Board Reviewed' : $documentType }}</option>
@@ -53,7 +53,7 @@
                         </div>
 
                         <div class="md:col-span-5 flex gap-2">
-                            <button type="submit" class="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+                            <button type="submit" class="inline-flex items-center rounded-md bg-[#163E64] px-4 py-2 text-sm font-semibold text-white hover:bg-[#112f4d]">
                                 {{ __('Apply Filters') }}
                             </button>
                             <a href="{{ route('admin.governance-documents.index') }}" class="inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
@@ -90,7 +90,7 @@
                                     <td class="py-2 pr-4 text-center">{{ $document->records_count }}</td>
                                     <td class="py-2 pr-4 text-center">{{ optional($document->updated_at)?->diffForHumans() }}</td>
                                     <td class="py-2 text-center">
-                                        <a href="{{ route('admin.governance-documents.show', $document) }}" class="text-blue-600 hover:underline">{{ __('Open') }}</a>
+                                        <a href="{{ route('admin.governance-documents.show', $document) }}" class="text-[#163E64] hover:underline">{{ __('Open') }}</a>
                                     </td>
                                 </tr>
                             @empty

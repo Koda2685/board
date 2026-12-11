@@ -21,12 +21,12 @@
                     <form method="GET" action="{{ route('dashboard') }}" class="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-5">
                         <div class="md:col-span-2">
                             <label for="dashboard-search" class="block text-xs font-medium uppercase tracking-wide text-gray-600 sm:text-sm sm:normal-case sm:tracking-normal">{{ __('Search') }}</label>
-                            <input id="dashboard-search" name="q" type="text" value="{{ request('q') }}" placeholder="Search title, reference, notes" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+                            <input id="dashboard-search" name="q" type="text" value="{{ request('q') }}" placeholder="Search title, reference, notes" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]" />
                         </div>
 
                         <div>
                             <label for="dashboard-category" class="block text-xs font-medium uppercase tracking-wide text-gray-600 sm:text-sm sm:normal-case sm:tracking-normal">{{ __('Category') }}</label>
-                            <select id="dashboard-category" name="category" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <select id="dashboard-category" name="category" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                 <option value="">{{ __('All categories') }}</option>
                                 @foreach (App\Models\GovernanceDocument::allowedCategories() as $category)
                                     <option value="{{ $category }}" @selected(request('category') === $category)>{{ $category }}</option>
@@ -36,7 +36,7 @@
 
                         <div>
                             <label for="dashboard-type" class="block text-xs font-medium uppercase tracking-wide text-gray-600 sm:text-sm sm:normal-case sm:tracking-normal">{{ __('Document type') }}</label>
-                            <select id="dashboard-type" name="document_type" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <select id="dashboard-type" name="document_type" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                 <option value="">{{ __('All types') }}</option>
                                 @foreach (['resolution' => 'Resolutions', 'minutes' => 'Minutes', 'communication' => 'Memos', 'policy' => 'Policies', 'regulation' => 'Regulations', 'correspondence' => 'Correspondence'] as $value => $label)
                                     <option value="{{ $value }}" @selected(request('document_type') === $value)>{{ __($label) }}</option>
@@ -46,7 +46,7 @@
 
                         <div>
                             <label for="dashboard-status" class="block text-xs font-medium uppercase tracking-wide text-gray-600 sm:text-sm sm:normal-case sm:tracking-normal">{{ __('Status') }}</label>
-                            <select id="dashboard-status" name="status" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <select id="dashboard-status" name="status" class="mt-1 block w-full rounded-md border border-gray-300 px-2 py-2 text-sm shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                 <option value="">{{ __('All statuses') }}</option>
                                 @foreach (['draft', 'active', 'archived', 'expired'] as $status)
                                     <option value="{{ $status }}" @selected(request('status') === $status)>{{ $status }}</option>
@@ -55,7 +55,7 @@
                         </div>
 
                         <div class="md:col-span-5 flex flex-col gap-2 sm:flex-row sm:items-end">
-                            <button type="submit" class="inline-flex items-center justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+                            <button type="submit" class="inline-flex items-center justify-center rounded-md bg-[#163E64] px-3 py-2 text-sm font-semibold text-white hover:bg-[#112f4d]">
                                 {{ __('Apply Filters') }}
                             </button>
                             <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
@@ -108,7 +108,7 @@
                             <div class="rounded-lg border border-gray-200 bg-gray-50 p-3">
                                 <div class="mb-2 flex items-start justify-between gap-3">
                                     <div class="font-semibold text-gray-900">{{ $document->title }}</div>
-                                    <span class="rounded-full bg-indigo-100 px-2 py-1 text-[10px] font-medium text-indigo-700">{{ $document->status ?? 'draft' }}</span>
+                                    <span class="rounded-full bg-[#FFF7C2] px-2 py-1 text-[10px] font-medium text-[#163E64]">{{ $document->status ?? 'draft' }}</span>
                                 </div>
 
                                 <dl class="space-y-1 text-xs text-gray-700">
@@ -184,7 +184,7 @@
                                             <td class="border-r border-gray-400 py-2 pr-4 align-top">
                                                 @if ($entry['resolution'])
                                                     @php $resolutionHasFile = $hasStoredFile($entry['resolution']); @endphp
-                                                    <a href="{{ $resolutionHasFile ? route('admin.governance-documents.viewer', $entry['resolution']->id) : '#' }}" class="inline-flex w-full min-w-[8rem] items-center justify-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $resolutionHasFile ? 'border-orange-400 bg-orange-50 text-orange-600 hover:bg-orange-100 focus:ring-orange-400' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $resolutionHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
+                                                    <a href="{{ $resolutionHasFile ? route('admin.governance-documents.viewer', $entry['resolution']->id) : '#' }}" class="inline-flex w-full min-w-[8rem] items-center justify-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $resolutionHasFile ? 'border-[#163E64] bg-[#163E64]/5 text-[#163E64] hover:bg-[#163E64]/10 focus:ring-[#FFD000]' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $resolutionHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
                                                         {{ $entry['resolution']->reference_no ?? __('Resolution') }}
                                                     </a>
                                                 @else
@@ -194,7 +194,7 @@
                                             <td class="border-r border-gray-400 py-2 pr-4 align-top">
                                                 @if ($entry['minute'])
                                                     @php $minuteHasFile = $hasStoredFile($entry['minute']); @endphp
-                                                    <a href="{{ $minuteHasFile ? route('admin.governance-documents.viewer', $entry['minute']->id) : '#' }}" class="inline-flex w-full min-w-[8rem] items-center justify-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $minuteHasFile ? 'border-orange-400 bg-orange-50 text-orange-600 hover:bg-orange-100 focus:ring-orange-400' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $minuteHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
+                                                    <a href="{{ $minuteHasFile ? route('admin.governance-documents.viewer', $entry['minute']->id) : '#' }}" class="inline-flex w-full min-w-[8rem] items-center justify-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $minuteHasFile ? 'border-[#163E64] bg-[#163E64]/5 text-[#163E64] hover:bg-[#163E64]/10 focus:ring-[#FFD000]' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $minuteHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
                                                         {{ $entry['minute']->reference_no ?? __('Minute') }}
                                                     </a>
                                                 @else
@@ -207,7 +207,7 @@
                                                         @foreach ($entry['supporting_documents'] as $supportingDocument)
                                                             @php $supportingHasFile = $hasStoredFile($supportingDocument); @endphp
                                                             <li>
-                                                                <a href="{{ $supportingHasFile ? route('admin.governance-documents.viewer', $supportingDocument->id) : '#' }}" class="inline-flex w-full min-w-[8rem] items-center justify-center rounded-md border px-2.5 py-1.5 text-[11px] font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $supportingHasFile ? 'border-orange-400 bg-orange-50 text-orange-600 hover:bg-orange-100 focus:ring-orange-400' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $supportingHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
+                                                                <a href="{{ $supportingHasFile ? route('admin.governance-documents.viewer', $supportingDocument->id) : '#' }}" class="inline-flex w-full min-w-[8rem] items-center justify-center rounded-md border px-2.5 py-1.5 text-[11px] font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $supportingHasFile ? 'border-[#163E64] bg-[#163E64]/5 text-[#163E64] hover:bg-[#163E64]/10 focus:ring-[#FFD000]' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $supportingHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
                                                                     {{ $supportingDocument->reference_no ?? __('Support') }}
                                                                 </a>
                                                             </li>

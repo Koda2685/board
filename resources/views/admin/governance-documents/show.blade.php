@@ -4,7 +4,7 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ __('Document Details') }}
             </h2>
-            <a href="{{ route('admin.governance-documents.index') }}" class="text-sm text-blue-600 hover:underline">{{ __('Back to Documents') }}</a>
+            <a href="{{ route('admin.governance-documents.index') }}" class="text-sm text-[#163E64] hover:underline">{{ __('Back to Documents') }}</a>
         </div>
     </x-slot>
 
@@ -24,7 +24,7 @@
                     <p><span class="font-medium">{{ __('Expires:') }}</span> {{ optional($document->expires_at)?->format('Y-m-d H:i') ?? '-' }}</p>
                     <p><span class="font-medium">{{ __('Attachment:') }}</span>
                         @if ($document->file_path && Storage::disk('private')->exists($document->file_path))
-                            <a href="{{ route('admin.governance-documents.viewer', $document) }}" class="text-blue-600 hover:underline">{{ basename($document->file_path) }}</a>
+                            <a href="{{ route('admin.governance-documents.viewer', $document) }}" class="text-[#163E64] hover:underline">{{ basename($document->file_path) }}</a>
                         @else
                             {{ __('No attachment uploaded') }}
                         @endif
@@ -43,12 +43,12 @@
                         <div class="grid gap-4 md:grid-cols-2">
                             <div>
                                 <label for="admin-edit-title" class="block text-sm font-medium text-gray-700">{{ __('Title') }}</label>
-                                <input id="admin-edit-title" name="title" type="text" value="{{ old('title', $document->title) }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                <input id="admin-edit-title" name="title" type="text" value="{{ old('title', $document->title) }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                             </div>
 
                             <div>
                                 <label for="admin-edit-document-type" class="block text-sm font-medium text-gray-700">{{ __('Document Type') }}</label>
-                                <select id="admin-edit-document-type" name="document_type" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                <select id="admin-edit-document-type" name="document_type" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                     @foreach (['policy', 'regulation', 'minutes', 'resolution', 'communication', 'special_resolution', 'board_reviewed'] as $type)
                                         <option value="{{ $type }}" @selected(old('document_type', $document->document_type) === $type)>{{ $type === 'board_reviewed' ? 'Board Reviewed' : $type }}</option>
                                     @endforeach
@@ -57,7 +57,7 @@
 
                             <div>
                                 <label for="admin-edit-category" class="block text-sm font-medium text-gray-700">{{ __('Category') }}</label>
-                                <select id="admin-edit-category" name="category" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                <select id="admin-edit-category" name="category" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                     @foreach (App\Models\GovernanceDocument::allowedCategories() as $category)
                                         <option value="{{ $category }}" @selected(old('category', $document->category) === $category)>{{ $category }}</option>
                                     @endforeach
@@ -66,7 +66,7 @@
 
                             <div>
                                 <label for="admin-edit-status" class="block text-sm font-medium text-gray-700">{{ __('Status') }}</label>
-                                <select id="admin-edit-status" name="status" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                <select id="admin-edit-status" name="status" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                     @foreach (['draft', 'active', 'archived', 'expired'] as $status)
                                         <option value="{{ $status }}" @selected(old('status', $document->status) === $status)>{{ $status }}</option>
                                     @endforeach
@@ -75,22 +75,22 @@
 
                             <div>
                                 <label for="admin-edit-version" class="block text-sm font-medium text-gray-700">{{ __('Version') }}</label>
-                                <input id="admin-edit-version" name="version" type="number" min="1" value="{{ old('version', $document->version) }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                <input id="admin-edit-version" name="version" type="number" min="1" value="{{ old('version', $document->version) }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                             </div>
 
                             <div>
                                 <label for="admin-edit-document" class="block text-sm font-medium text-gray-700">{{ __('Replace file') }}</label>
-                                <input id="admin-edit-document" name="document" type="file" class="mt-1 block w-full text-sm text-gray-600 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-indigo-500">
+                                <input id="admin-edit-document" name="document" type="file" class="mt-1 block w-full text-sm text-gray-600 file:mr-4 file:rounded-md file:border-0 file:bg-[#163E64] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-[#112f4d]">
                             </div>
                         </div>
 
                         <div>
                             <label for="admin-edit-notes" class="block text-sm font-medium text-gray-700">{{ __('Notes') }}</label>
-                            <textarea id="admin-edit-notes" name="notes" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('notes', $document->notes) }}</textarea>
+                            <textarea id="admin-edit-notes" name="notes" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">{{ old('notes', $document->notes) }}</textarea>
                         </div>
 
                         <div class="flex justify-end">
-                            <button type="submit" class="inline-flex items-center rounded-lg border border-indigo-700 bg-indigo-600 px-5 py-3 text-sm font-bold text-black shadow-md shadow-indigo-200 transition hover:bg-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-200">
+                            <button type="submit" class="inline-flex items-center rounded-lg border border-[#163E64] bg-[#163E64] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#163E64]/20 transition hover:bg-[#112f4d] focus:outline-none focus:ring-4 focus:ring-[#FFD000]/40">
                                 {{ __('Save changes') }}
                             </button>
                         </div>

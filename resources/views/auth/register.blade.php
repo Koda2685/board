@@ -1,11 +1,11 @@
 <x-guest-layout>
     <div class="mb-4">
-        <a href="/" class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-800 shadow-sm transition hover:border-orange-300 hover:bg-orange-50 hover:text-[#9a4a09]">
+        <a href="/" class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#163E64] shadow-sm transition hover:border-[#FFD000] hover:bg-[#FFF7C2] hover:text-[#163E64]">
             <span aria-hidden="true">←</span>
             <span>Back</span>
         </a>
-        <span class="mt-3 inline-flex items-center rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#9a4a09]">Create account</span>
-        <h1 class="mt-3 text-xl font-black tracking-tight text-slate-900">{{ __('Create your account') }}</h1>
+        <span class="mt-3 inline-flex items-center rounded-full border border-[#FFD000]/60 bg-[#FFF7C2] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#163E64]">Create account</span>
+        <h1 class="mt-3 text-xl font-black tracking-tight text-[#163E64]">{{ __('Create your account') }}</h1>
         <p class="mt-1 text-sm text-slate-600">{{ __('Fill in your details below to register.') }}</p>
     </div>
 
@@ -54,7 +54,7 @@
         </div>
 
         <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
+            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#FFD000]" href="{{ route('login') }}">
                 {{ __('Already registered?') }}
             </a>
 

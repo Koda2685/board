@@ -26,8 +26,8 @@
                             class="drop-shadow-[0_8px_16px_rgba(15,23,42,0.18)]"
                         />
                         <div>
-                            <div class="text-[0.5rem] font-semibold uppercase tracking-[0.22em] text-[#f97316]">Drivers United</div>
-                            <div class="text-sm font-black tracking-wide text-[#0f172a]">Governance</div>
+                            <div class="text-[0.5rem] font-semibold uppercase tracking-[0.22em] text-[#163E64]">Drivers United</div>
+                            <div class="text-sm font-black tracking-wide text-[#163E64]">Governance</div>
                         </div>
                     </a>
                 </div>

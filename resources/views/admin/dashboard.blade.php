@@ -4,7 +4,7 @@
     @endphp
 
     <x-slot name="header">
-        <div class="rounded-[1.25rem] bg-[#0f172a] px-4 py-4 shadow-sm">
+        <div class="rounded-[1.25rem] bg-[#163E64] px-4 py-4 shadow-sm">
             <h2 class="text-[1.6rem] font-black tracking-wide text-white leading-tight">
                 {{ __('Admin Dashboard') }}
             </h2>
@@ -23,7 +23,7 @@
                 <div class="p-6 space-y-3 text-gray-900">
                     <h3 class="font-semibold text-lg">{{ __('Governance Console') }}</h3>
                     <p class="text-sm text-gray-600">{{ __('Use the read-only governance UI to review documents and their audit records.') }}</p>
-                    <a href="{{ route('admin.governance-documents.index') }}" class="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500">
+                    <a href="{{ route('admin.governance-documents.index') }}" class="inline-flex items-center rounded-md bg-[#163E64] px-4 py-2 text-sm font-semibold text-white hover:bg-[#112f4d]">
                         {{ __('Open Read-Only Governance View') }}
                     </a>
                 </div>
@@ -33,10 +33,10 @@
                 <div class="p-4 sm:p-6">
                     <div class="mb-6 border-b border-gray-200">
                         <nav class="flex flex-wrap gap-2" aria-label="Admin dashboard tabs">
-                            <button type="button" data-tab-target="overview" class="tab-button rounded-t-md border border-b-2 border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                            <button type="button" data-tab-target="overview" class="tab-button rounded-t-md border border-b-2 border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#FFD000]/40">
                                 {{ __('Overview') }}
                             </button>
-                            <button type="button" data-tab-target="records-entry" class="tab-button rounded-t-md border border-b-2 border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                            <button type="button" data-tab-target="records-entry" class="tab-button rounded-t-md border border-b-2 border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#FFD000]/40">
                                 {{ __('Records Entry') }}
                             </button>
                         </nav>
@@ -77,7 +77,7 @@
                                         <td class="border-r border-gray-400 py-2 pr-4 align-top">
                                             @if ($entry['resolution'])
                                                 @php $resolutionHasFile = $hasStoredFile($entry['resolution']); @endphp
-                                                <a href="{{ $resolutionHasFile ? route('admin.governance-documents.viewer', $entry['resolution']->id) : '#' }}" class="inline-flex w-full min-w-[8rem] items-center justify-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $resolutionHasFile ? 'border-orange-400 bg-orange-50 text-orange-600 hover:bg-orange-100 focus:ring-orange-400' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $resolutionHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
+                                                <a href="{{ $resolutionHasFile ? route('admin.governance-documents.viewer', $entry['resolution']->id) : '#' }}" class="inline-flex w-full min-w-[8rem] items-center justify-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $resolutionHasFile ? 'border-[#163E64] bg-[#163E64]/5 text-[#163E64] hover:bg-[#163E64]/10 focus:ring-[#FFD000]' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $resolutionHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
                                                     {{ $entry['resolution']->reference_no ?? __('Resolution') }}
                                                 </a>
                                             @else
@@ -87,7 +87,7 @@
                                         <td class="border-r border-gray-400 py-2 pr-4 align-top">
                                             @if ($entry['minute'])
                                                 @php $minuteHasFile = $hasStoredFile($entry['minute']); @endphp
-                                                <a href="{{ $minuteHasFile ? route('admin.governance-documents.viewer', $entry['minute']->id) : '#' }}" class="inline-flex w-full min-w-[8rem] items-center justify-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $minuteHasFile ? 'border-orange-400 bg-orange-50 text-orange-600 hover:bg-orange-100 focus:ring-orange-400' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $minuteHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
+                                                <a href="{{ $minuteHasFile ? route('admin.governance-documents.viewer', $entry['minute']->id) : '#' }}" class="inline-flex w-full min-w-[8rem] items-center justify-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $minuteHasFile ? 'border-[#163E64] bg-[#163E64]/5 text-[#163E64] hover:bg-[#163E64]/10 focus:ring-[#FFD000]' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $minuteHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
                                                     {{ $entry['minute']->reference_no ?? __('Minute') }}
                                                 </a>
                                             @else
@@ -100,7 +100,7 @@
                                                     @foreach ($entry['supporting_documents'] as $supportingDocument)
                                                         @php $supportingHasFile = $hasStoredFile($supportingDocument); @endphp
                                                         <li>
-                                                            <a href="{{ $supportingHasFile ? route('admin.governance-documents.viewer', $supportingDocument->id) : '#' }}" class="inline-flex w-full min-w-[8rem] items-center justify-center rounded-md border px-2.5 py-1.5 text-[11px] font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $supportingHasFile ? 'border-orange-400 bg-orange-50 text-orange-600 hover:bg-orange-100 focus:ring-orange-400' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $supportingHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
+                                                            <a href="{{ $supportingHasFile ? route('admin.governance-documents.viewer', $supportingDocument->id) : '#' }}" class="inline-flex w-full min-w-[8rem] items-center justify-center rounded-md border px-2.5 py-1.5 text-[11px] font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $supportingHasFile ? 'border-[#163E64] bg-[#163E64]/5 text-[#163E64] hover:bg-[#163E64]/10 focus:ring-[#FFD000]' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $supportingHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
                                                                 {{ $supportingDocument->reference_no ?? __('Support') }}
                                                             </a>
                                                         </li>
@@ -130,7 +130,7 @@
                                         <div class="font-medium text-gray-900">{{ $entry['title'] ?? '-' }}</div>
                                         @if ($entry['resolution'])
                                             @php $resolutionHasFile = $hasStoredFile($entry['resolution']); @endphp
-                                            <a href="{{ $resolutionHasFile ? route('admin.governance-documents.viewer', $entry['resolution']->id) : '#' }}" class="inline-flex items-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $resolutionHasFile ? 'border-orange-400 bg-orange-50 text-orange-600 hover:bg-orange-100 focus:ring-orange-400' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $resolutionHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
+                                            <a href="{{ $resolutionHasFile ? route('admin.governance-documents.viewer', $entry['resolution']->id) : '#' }}" class="inline-flex items-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $resolutionHasFile ? 'border-[#163E64] bg-[#163E64]/5 text-[#163E64] hover:bg-[#163E64]/10 focus:ring-[#FFD000]' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $resolutionHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
                                                 {{ $entry['resolution']->reference_no ?? __('Resolution') }}
                                             </a>
                                         @endif
@@ -140,7 +140,7 @@
                                         <div class="mt-3 flex flex-wrap gap-2">
                                             @foreach ($entry['supporting_documents'] as $supportingDocument)
                                                 @php $supportingHasFile = $hasStoredFile($supportingDocument); @endphp
-                                                <a href="{{ $supportingHasFile ? route('admin.governance-documents.viewer', $supportingDocument->id) : '#' }}" class="inline-flex items-center rounded-md border px-2.5 py-1.5 text-[11px] font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $supportingHasFile ? 'border-orange-400 bg-orange-50 text-orange-600 hover:bg-orange-100 focus:ring-orange-400' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $supportingHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
+                                                <a href="{{ $supportingHasFile ? route('admin.governance-documents.viewer', $supportingDocument->id) : '#' }}" class="inline-flex items-center rounded-md border px-2.5 py-1.5 text-[11px] font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $supportingHasFile ? 'border-[#163E64] bg-[#163E64]/5 text-[#163E64] hover:bg-[#163E64]/10 focus:ring-[#FFD000]' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $supportingHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
                                                     {{ $supportingDocument->reference_no ?? __('Support') }}
                                                 </a>
                                             @endforeach
@@ -163,7 +163,7 @@
                                         <div class="font-medium text-gray-900">{{ $entry['title'] ?? '-' }}</div>
                                         @if ($entry['minutes'])
                                             @php $minutesHasFile = $hasStoredFile($entry['minutes']); @endphp
-                                            <a href="{{ $minutesHasFile ? route('admin.governance-documents.viewer', $entry['minutes']->id) : '#' }}" class="inline-flex items-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $minutesHasFile ? 'border-orange-400 bg-orange-50 text-orange-600 hover:bg-orange-100 focus:ring-orange-400' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $minutesHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
+                                            <a href="{{ $minutesHasFile ? route('admin.governance-documents.viewer', $entry['minutes']->id) : '#' }}" class="inline-flex items-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $minutesHasFile ? 'border-[#163E64] bg-[#163E64]/5 text-[#163E64] hover:bg-[#163E64]/10 focus:ring-[#FFD000]' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $minutesHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
                                                 {{ $entry['minutes']->reference_no ?? __('Minutes') }}
                                             </a>
                                         @endif
@@ -173,7 +173,7 @@
                                         <div class="mt-3 flex flex-wrap gap-2">
                                             @foreach ($entry['supporting_documents'] as $supportingDocument)
                                                 @php $supportingHasFile = $hasStoredFile($supportingDocument); @endphp
-                                                <a href="{{ $supportingHasFile ? route('admin.governance-documents.viewer', $supportingDocument->id) : '#' }}" class="inline-flex items-center rounded-md border px-2.5 py-1.5 text-[11px] font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $supportingHasFile ? 'border-orange-400 bg-orange-50 text-orange-600 hover:bg-orange-100 focus:ring-orange-400' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $supportingHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
+                                                <a href="{{ $supportingHasFile ? route('admin.governance-documents.viewer', $supportingDocument->id) : '#' }}" class="inline-flex items-center rounded-md border px-2.5 py-1.5 text-[11px] font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $supportingHasFile ? 'border-[#163E64] bg-[#163E64]/5 text-[#163E64] hover:bg-[#163E64]/10 focus:ring-[#FFD000]' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $supportingHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
                                                     {{ $supportingDocument->reference_no ?? __('Support') }}
                                                 </a>
                                             @endforeach
@@ -209,7 +209,7 @@
                                         <div class="font-medium text-gray-900">{{ $entry['title'] ?? '-' }}</div>
                                         @if ($entry['document'])
                                             @php $documentHasFile = $hasStoredFile($entry['document']); @endphp
-                                            <a href="{{ $documentHasFile ? route('admin.governance-documents.viewer', $entry['document']->id) : '#' }}" class="inline-flex items-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $documentHasFile ? 'border-orange-400 bg-orange-50 text-orange-600 hover:bg-orange-100 focus:ring-orange-400' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $documentHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
+                                            <a href="{{ $documentHasFile ? route('admin.governance-documents.viewer', $entry['document']->id) : '#' }}" class="inline-flex items-center rounded-md border px-3 py-2 text-xs font-semibold shadow-md transition focus:outline-none focus:ring-2 focus:ring-offset-1 {{ $documentHasFile ? 'border-[#163E64] bg-[#163E64]/5 text-[#163E64] hover:bg-[#163E64]/10 focus:ring-[#FFD000]' : 'cursor-not-allowed border-gray-300 bg-gray-200 text-gray-500 hover:bg-gray-200 focus:ring-gray-400' }}" @if (! $documentHasFile) aria-disabled="true" onclick="return false;" @else target="_blank" rel="noopener noreferrer" @endif>
                                                 {{ $entry['document']->reference_no ?? $entry['title'] ?? __($register['label']) }}
                                             </a>
                                         @endif
@@ -235,18 +235,18 @@
 
                                     <div>
                                         <label for="admin-document-title" class="block text-sm font-medium text-gray-700">{{ __('Title') }}</label>
-                                        <input id="admin-document-title" name="title" type="text" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+                                        <input id="admin-document-title" name="title" type="text" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]" />
                                     </div>
 
                                     <div>
                                         <label for="admin-document-reference" class="block text-sm font-medium text-gray-700">{{ __('Reference No.') }}</label>
-                                        <input id="admin-document-reference" name="reference_no" type="text" readonly class="mt-1 block w-full rounded-md border-gray-300 bg-gray-100 shadow-sm text-gray-700 focus:border-indigo-500 focus:ring-indigo-500" />
+                                        <input id="admin-document-reference" name="reference_no" type="text" readonly class="mt-1 block w-full rounded-md border-gray-300 bg-gray-100 shadow-sm text-gray-700 focus:border-[#163E64] focus:ring-[#FFD000]" />
                                     </div>
 
                                     <div class="grid gap-4 sm:grid-cols-2">
                                         <div>
                                             <label for="admin-document-type" class="block text-sm font-medium text-gray-700">{{ __('Document Type') }}</label>
-                                            <select id="admin-document-type" name="document_type" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                            <select id="admin-document-type" name="document_type" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                                 <option value="">{{ __('Select type') }}</option>
                                                 @foreach (['policy', 'regulation', 'minutes', 'resolution', 'communication', 'special_resolution', 'board_reviewed'] as $type)
                                                     <option value="{{ $type }}">{{ $type === 'board_reviewed' ? 'Board Reviewed' : $type }}</option>
@@ -256,7 +256,7 @@
 
                                         <div>
                                             <label for="admin-document-category" class="block text-sm font-medium text-gray-700">{{ __('Category') }}</label>
-                                            <select id="admin-document-category" name="category" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                            <select id="admin-document-category" name="category" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                                 <option value="">{{ __('Select category') }}</option>
                                                 @foreach (App\Models\GovernanceDocument::allowedCategories() as $category)
                                                     <option value="{{ $category }}">{{ $category }}</option>
@@ -268,7 +268,7 @@
                                     <div class="grid gap-4 sm:grid-cols-2">
                                         <div>
                                             <label for="admin-document-status" class="block text-sm font-medium text-gray-700">{{ __('Status') }}</label>
-                                            <select id="admin-document-status" name="status" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                            <select id="admin-document-status" name="status" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                                 @foreach (['draft', 'active', 'archived', 'expired'] as $status)
                                                     <option value="{{ $status }}" @selected($status === 'draft')>{{ $status }}</option>
                                                 @endforeach
@@ -277,33 +277,33 @@
 
                                         <div>
                                             <label for="admin-document-version" class="block text-sm font-medium text-gray-700">{{ __('Version') }}</label>
-                                            <input id="admin-document-version" name="version" type="number" min="1" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+                                            <input id="admin-document-version" name="version" type="number" min="1" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]" />
                                         </div>
                                     </div>
 
                                     <div class="grid gap-4 sm:grid-cols-2">
                                         <div>
                                             <label for="admin-document-issued-at" class="block text-sm font-medium text-gray-700">{{ __('Issued At') }}</label>
-                                            <input id="admin-document-issued-at" name="issued_at" type="date" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+                                            <input id="admin-document-issued-at" name="issued_at" type="date" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]" />
                                         </div>
 
                                         <div>
                                             <label for="admin-document-effective-at" class="block text-sm font-medium text-gray-700">{{ __('Effective At') }}</label>
-                                            <input id="admin-document-effective-at" name="effective_at" type="date" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+                                            <input id="admin-document-effective-at" name="effective_at" type="date" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]" />
                                         </div>
                                     </div>
 
                                     <div>
                                         <label for="admin-document-file" class="block text-sm font-medium text-gray-700">{{ __('Document File') }}</label>
-                                        <input id="admin-document-file" name="document" type="file" required class="mt-1 block w-full text-sm text-gray-600 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-indigo-500" />
+                                        <input id="admin-document-file" name="document" type="file" required class="mt-1 block w-full text-sm text-gray-600 file:mr-4 file:rounded-md file:border-0 file:bg-[#163E64] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-[#112f4d]" />
                                     </div>
 
                                     <div>
                                         <label for="admin-document-notes" class="block text-sm font-medium text-gray-700">{{ __('Notes') }}</label>
-                                        <textarea id="admin-document-notes" name="notes" rows="3" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
+                                        <textarea id="admin-document-notes" name="notes" rows="3" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]"></textarea>
                                     </div>
 
-                                    <button type="submit" class="inline-flex items-center rounded-lg border border-indigo-700 bg-indigo-600 px-5 py-3 text-sm font-bold text-black shadow-md shadow-indigo-200 transition hover:bg-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-200">
+                                    <button type="submit" class="inline-flex items-center rounded-lg border border-[#163E64] bg-[#163E64] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#163E64]/20 transition hover:bg-[#112f4d] focus:outline-none focus:ring-4 focus:ring-[#FFD000]/40">
                                         {{ __('Submit Document') }}
                                     </button>
                                 </form>
@@ -317,7 +317,7 @@
 
                                     <div>
                                         <label for="admin-record-document" class="block text-sm font-medium text-gray-700">{{ __('Governance Document') }}</label>
-                                        <select id="admin-record-document" name="governance_document_id" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                        <select id="admin-record-document" name="governance_document_id" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                             <option value="">{{ __('Select document') }}</option>
                                             @foreach (App\Models\GovernanceDocument::query()->orderBy('title')->get() as $document)
                                                 <option value="{{ $document->id }}">{{ $document->title }} ({{ $document->reference_no ?? 'No ref' }})</option>
@@ -327,7 +327,7 @@
 
                                     <div>
                                         <label for="admin-record-action" class="block text-sm font-medium text-gray-700">{{ __('Action') }}</label>
-                                        <select id="admin-record-action" name="action" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                        <select id="admin-record-action" name="action" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]">
                                             @foreach (App\Models\GovernanceRecord::allowedActions() as $action)
                                                 <option value="{{ $action }}">{{ $action }}</option>
                                             @endforeach
@@ -336,12 +336,12 @@
 
                                     <div>
                                         <label for="admin-record-remarks" class="block text-sm font-medium text-gray-700">{{ __('Remarks') }}</label>
-                                        <textarea id="admin-record-remarks" name="remarks" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
+                                        <textarea id="admin-record-remarks" name="remarks" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]"></textarea>
                                     </div>
 
                                     <div>
                                         <label for="admin-record-date" class="block text-sm font-medium text-gray-700">{{ __('Recorded At') }}</label>
-                                        <input id="admin-record-date" name="recorded_at" type="datetime-local" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
+                                        <input id="admin-record-date" name="recorded_at" type="datetime-local" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#163E64] focus:ring-[#FFD000]" />
                                     </div>
 
                                     <button type="submit" class="inline-flex items-center rounded-lg border border-emerald-700 bg-emerald-600 px-5 py-3 text-sm font-bold text-black shadow-md shadow-emerald-200 transition hover:bg-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-200">
@@ -410,9 +410,9 @@
             const activateTab = (target) => {
                 buttons.forEach((button) => {
                     const isActive = button.dataset.tabTarget === target;
-                    button.classList.toggle('bg-indigo-50', isActive);
-                    button.classList.toggle('border-indigo-600', isActive);
-                    button.classList.toggle('text-indigo-700', isActive);
+                    button.classList.toggle('bg-[#FFF7C2]', isActive);
+                    button.classList.toggle('border-[#163E64]', isActive);
+                    button.classList.toggle('text-[#163E64]', isActive);
                     button.classList.toggle('shadow-sm', isActive);
                     button.classList.toggle('bg-white', !isActive);
                     button.classList.toggle('border-gray-200', !isActive);

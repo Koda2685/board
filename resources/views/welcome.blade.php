@@ -21,8 +21,8 @@
                             class="drop-shadow-[0_8px_16px_rgba(15,23,42,0.18)]"
                         />
                         <div class="mt-0 text-center leading-none">
-                            <p class="text-[0.52rem] font-semibold uppercase tracking-[0.22em] text-[#f97316]">Drivers United</p>
-                            <h1 class="text-base font-bold text-slate-900">Governance</h1>
+                            <p class="text-[0.52rem] font-semibold uppercase tracking-[0.22em] text-[#163E64]">Drivers United</p>
+                            <h1 class="text-base font-bold text-[#163E64]">Governance</h1>
                         </div>
                     </div>
 
@@ -43,7 +43,7 @@
                     <div>
                         <span class="status-pill">Secure governance portal</span>
 
-                        <h2 class="mt-4 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+                        <h2 class="mt-4 text-3xl font-black tracking-tight text-[#163E64] sm:text-4xl">
                             Governance records, decisions, and document access in one place.
                         </h2>
 
@@ -79,12 +79,12 @@
                     </div>
 
                     <div class="brand-panel relative overflow-hidden rounded-[2rem] border border-slate-200/10 p-6 shadow-brand">
-                        <div class="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-orange-400/20 blur-3xl"></div>
-                        <div class="absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-sky-400/20 blur-3xl"></div>
+                        <div class="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#FFD000]/20 blur-3xl"></div>
+                        <div class="absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-[#9bc5f0]/20 blur-3xl"></div>
 
                         <div class="relative rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm">
                             <div class="flex items-center justify-between">
-                                <span class="text-sm font-semibold uppercase tracking-[0.2em] text-orange-200">Overview</span>
+                                <span class="text-sm font-semibold uppercase tracking-[0.2em] text-[#FFD000]">Overview</span>
                                 <span class="rounded-full bg-emerald-400/15 px-2.5 py-1 text-xs font-semibold text-emerald-200">Active</span>
                             </div>
 
@@ -99,8 +99,8 @@
                                         <p class="text-xs uppercase tracking-[0.2em] text-slate-300">Minutes</p>
                                         <p class="mt-2 text-2xl font-bold text-white">9</p>
                                     </div>
-                                    <div class="rounded-2xl bg-orange-500/15 p-4">
-                                        <p class="text-xs uppercase tracking-[0.2em] text-orange-100">Supporting files</p>
+                                    <div class="rounded-2xl bg-[#FFD000]/15 p-4">
+                                        <p class="text-xs uppercase tracking-[0.2em] text-[#FFD000]">Supporting files</p>
                                         <p class="mt-2 text-2xl font-bold text-white">27</p>
                                     </div>
                                 </div>

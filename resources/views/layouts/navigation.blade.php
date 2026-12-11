@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="border-b border-[#1e3a8a]/15 bg-white text-slate-900 shadow-sm">
+<nav x-data="{ open: false }" class="border-b border-[#163E64]/15 bg-white text-[#163E64] shadow-sm">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-24">
@@ -12,7 +12,7 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden h-full items-center space-x-8 sm:-my-px sm:ms-4 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-slate-900 hover:text-[#f97316] text-base font-semibold flex items-center h-full">
+                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-[#163E64] hover:text-[#163E64] text-base font-semibold flex items-center h-full">
                         {{ __('Dashboard') }}
                     </x-nav-link>
                 </div>
