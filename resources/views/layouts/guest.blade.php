@@ -34,7 +34,7 @@
                     </a>
                 </div>
 
-                <div class="mx-auto w-full max-w-md overflow-hidden rounded-[1.5rem] border border-slate-200/80 bg-white/90 px-5 py-4 shadow-[0_18px_44px_rgba(15,23,42,0.12)] backdrop-blur-sm sm:px-6">
+                <div class="mx-auto w-full max-w-md overflow-hidden rounded-[1.5rem] border border-[#163E64]/10 bg-white/95 px-5 py-4 shadow-[0_18px_44px_rgba(22,62,100,0.12)] backdrop-blur-sm sm:px-6">
                     {{ $slot }}
                 </div>
             </div>

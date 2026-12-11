@@ -65,15 +65,15 @@
                         </div>
 
                         <div id="overview" class="mt-10 grid gap-4 sm:grid-cols-3">
-                            <div class="rounded-2xl border border-[#163E64]/10 bg-[#163E64]/95 p-4 text-white shadow-sm">
+                            <div class="rounded-2xl border border-[#163E64]/10 bg-[#163E64] p-4 text-white shadow-sm">
                                 <div class="text-2xl font-black text-[#FFD000]">24/7</div>
                                 <div class="mt-1 text-sm text-slate-200">Secure access</div>
                             </div>
-                            <div class="rounded-2xl border border-[#163E64]/10 bg-[#163E64]/95 p-4 text-white shadow-sm">
+                            <div class="rounded-2xl border border-[#163E64]/10 bg-[#163E64] p-4 text-white shadow-sm">
                                 <div class="text-2xl font-black text-[#FFD000]">100%</div>
                                 <div class="mt-1 text-sm text-slate-200">Document traceability</div>
                             </div>
-                            <div class="rounded-2xl border border-[#163E64]/10 bg-[#163E64]/95 p-4 text-white shadow-sm">
+                            <div class="rounded-2xl border border-[#163E64]/10 bg-[#163E64] p-4 text-white shadow-sm">
                                 <div class="text-2xl font-black text-[#FFD000]">Live</div>
                                 <div class="mt-1 text-sm text-slate-200">Governance updates</div>
                             </div>
@@ -84,24 +84,24 @@
                         <div class="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#FFD000]/20 blur-3xl"></div>
                         <div class="absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-[#9bc5f0]/20 blur-3xl"></div>
 
-                        <div class="relative rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm">
+                        <div class="relative rounded-2xl border border-white/10 bg-[#112F4D]/80 p-5 backdrop-blur-sm">
                             <div class="flex items-center justify-between">
                                 <span class="text-sm font-semibold uppercase tracking-[0.2em] text-[#FFD000]">Overview</span>
                                 <span class="rounded-full bg-[#FFD000]/20 px-2.5 py-1 text-xs font-semibold text-[#FFD000]">Active</span>
                             </div>
 
                             <div class="mt-6 space-y-4">
-                                <div class="rounded-2xl bg-white/8 p-4">
-                                    <p class="text-xs uppercase tracking-[0.2em] text-slate-300">Board resolutions</p>
+                                <div class="rounded-2xl bg-[#163E64]/90 p-4 ring-1 ring-white/10">
+                                    <p class="text-xs uppercase tracking-[0.2em] text-slate-200">Board resolutions</p>
                                     <p class="mt-2 text-3xl font-black text-white">18</p>
                                 </div>
 
                                 <div class="grid gap-4 sm:grid-cols-2">
-                                    <div class="rounded-2xl bg-slate-950/20 p-4">
-                                        <p class="text-xs uppercase tracking-[0.2em] text-slate-300">Minutes</p>
+                                    <div class="rounded-2xl bg-[#163E64]/75 p-4 ring-1 ring-white/10">
+                                        <p class="text-xs uppercase tracking-[0.2em] text-slate-200">Minutes</p>
                                         <p class="mt-2 text-2xl font-bold text-white">9</p>
                                     </div>
-                                    <div class="rounded-2xl bg-[#FFD000]/15 p-4">
+                                    <div class="rounded-2xl bg-[#FFD000]/15 p-4 ring-1 ring-[#FFD000]/20">
                                         <p class="text-xs uppercase tracking-[0.2em] text-[#FFD000]">Supporting files</p>
                                         <p class="mt-2 text-2xl font-bold text-white">27</p>
                                     </div>
