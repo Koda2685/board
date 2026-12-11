@@ -33,7 +33,7 @@
                             <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10">Log in</a>
 
                             @if (Route::has('register'))
-                                <a href="{{ route('register') }}" class="inline-flex items-center justify-center rounded-full bg-[#FFD000] px-4 py-2 text-sm font-bold text-[#163E64] shadow-[0_10px_22px_rgba(255,208,0,0.35)] transition hover:-translate-y-0.5">Register</a>
+                                <a href="{{ route('register') }}" class="inline-flex items-center justify-center rounded-full bg-[#FFD000] px-4 py-2 text-sm font-bold text-white shadow-[0_10px_22px_rgba(255,208,0,0.35)] transition hover:-translate-y-0.5">Register</a>
                             @endif
                         </nav>
                     @endif
@@ -55,39 +55,39 @@
 
                         <div class="mt-8 flex flex-wrap gap-4">
                             @if (Route::has('login'))
-                                <a href="{{ route('login') }}" class="brand-button-primary">Access portal</a>
+                                <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-full bg-[#FFD000] px-5 py-3 text-sm font-bold text-[#163E64] shadow-[0_10px_22px_rgba(255,208,0,0.35)] transition hover:-translate-y-0.5">Access portal</a>
                                 @if (Route::has('register'))
-                                    <a href="{{ route('register') }}" class="brand-button-secondary">Register</a>
+                                    <a href="{{ route('register') }}" class="inline-flex items-center justify-center rounded-full border border-[#163E64]/20 bg-white px-5 py-3 text-sm font-bold text-[#163E64] shadow-sm transition hover:bg-slate-50">Register</a>
                                 @endif
                             @endif
 
-                            <a href="#overview" class="brand-button-secondary">View overview</a>
+                            <a href="#overview" class="inline-flex items-center justify-center rounded-full border border-[#163E64]/20 bg-white px-5 py-3 text-sm font-bold text-[#163E64] shadow-sm transition hover:bg-slate-50">View overview</a>
                         </div>
 
                         <div id="overview" class="mt-10 grid gap-4 sm:grid-cols-3">
-                            <div class="rounded-2xl border border-white/10 bg-white/8 p-4 shadow-sm backdrop-blur-sm">
-                                <div class="text-2xl font-black text-white">24/7</div>
+                            <div class="rounded-2xl border border-[#163E64]/10 bg-[#163E64]/95 p-4 text-white shadow-sm">
+                                <div class="text-2xl font-black text-[#FFD000]">24/7</div>
                                 <div class="mt-1 text-sm text-slate-200">Secure access</div>
                             </div>
-                            <div class="rounded-2xl border border-white/10 bg-white/8 p-4 shadow-sm backdrop-blur-sm">
-                                <div class="text-2xl font-black text-white">100%</div>
+                            <div class="rounded-2xl border border-[#163E64]/10 bg-[#163E64]/95 p-4 text-white shadow-sm">
+                                <div class="text-2xl font-black text-[#FFD000]">100%</div>
                                 <div class="mt-1 text-sm text-slate-200">Document traceability</div>
                             </div>
-                            <div class="rounded-2xl border border-white/10 bg-white/8 p-4 shadow-sm backdrop-blur-sm">
-                                <div class="text-2xl font-black text-white">Live</div>
+                            <div class="rounded-2xl border border-[#163E64]/10 bg-[#163E64]/95 p-4 text-white shadow-sm">
+                                <div class="text-2xl font-black text-[#FFD000]">Live</div>
                                 <div class="mt-1 text-sm text-slate-200">Governance updates</div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="brand-panel relative overflow-hidden rounded-[2rem] border border-slate-200/10 p-6 shadow-brand">
+                    <div class="relative overflow-hidden rounded-[2rem] border border-[#FFD000]/30 bg-[#163E64] p-6 shadow-[0_18px_44px_rgba(22,62,100,0.26)]">
                         <div class="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#FFD000]/20 blur-3xl"></div>
                         <div class="absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-[#9bc5f0]/20 blur-3xl"></div>
 
                         <div class="relative rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm">
                             <div class="flex items-center justify-between">
                                 <span class="text-sm font-semibold uppercase tracking-[0.2em] text-[#FFD000]">Overview</span>
-                                <span class="rounded-full bg-emerald-400/15 px-2.5 py-1 text-xs font-semibold text-emerald-200">Active</span>
+                                <span class="rounded-full bg-[#FFD000]/20 px-2.5 py-1 text-xs font-semibold text-[#FFD000]">Active</span>
                             </div>
 
                             <div class="mt-6 space-y-4">
@@ -97,7 +97,7 @@
                                 </div>
 
                                 <div class="grid gap-4 sm:grid-cols-2">
-                                    <div class="rounded-2xl bg-slate-900/30 p-4">
+                                    <div class="rounded-2xl bg-slate-950/20 p-4">
                                         <p class="text-xs uppercase tracking-[0.2em] text-slate-300">Minutes</p>
                                         <p class="mt-2 text-2xl font-bold text-white">9</p>
                                     </div>
