@@ -11,8 +11,8 @@
     </head>
     <body class="min-h-screen antialiased">
         <div class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(255,208,0,0.18),transparent_24%),linear-gradient(180deg,_#edf5ff_0%,_#f8fafc_100%)]">
-            <header class="bg-[#163E64] shadow-[0_10px_24px_rgba(22,62,100,0.18)]">
-                <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+            <header class="w-full shadow-[0_10px_24px_rgba(22,62,100,0.18)]" style="background-color: #163E64 !important; display: block !important; width: 100% !important; min-height: 84px;">
+                <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4" style="background-color: #163E64 !important;">
                     <div class="flex items-center gap-3">
                         <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20">
                             <img
