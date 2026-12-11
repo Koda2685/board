@@ -4,15 +4,17 @@
     @endphp
 
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Governance Dashboard') }}
-        </h2>
+        <div class="rounded-[1.25rem] bg-[#163E64] px-4 py-4 shadow-sm">
+            <h2 class="text-[1.6rem] font-black tracking-wide text-white leading-tight">
+                {{ __('Governance Dashboard') }}
+            </h2>
+        </div>
     </x-slot>
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
-                <p class="mb-1 text-xs font-semibold uppercase tracking-wide text-blue-700">{{ __('Overview guide') }}</p>
+            <div class="rounded-lg border border-[#163E64]/15 bg-[#163E64]/5 p-4 text-sm text-[#163E64]">
+                <p class="mb-1 text-xs font-semibold uppercase tracking-wide text-[#163E64]">{{ __('Overview guide') }}</p>
                 <p>{{ __('This overview is read-only. Use the search and filters to narrow documents by title, reference, category, document type, or status. The consolidated report brings related resolutions, minutes, and supporting documents together in one place.') }}</p>
             </div>
 
@@ -108,7 +110,7 @@
                             <div class="rounded-lg border border-gray-200 bg-gray-50 p-3">
                                 <div class="mb-2 flex items-start justify-between gap-3">
                                     <div class="font-semibold text-gray-900">{{ $document->title }}</div>
-                                    <span class="rounded-full bg-[#FFF7C2] px-2 py-1 text-[10px] font-medium text-[#163E64]">{{ $document->status ?? 'draft' }}</span>
+                                    <span class="rounded-full bg-[#FFD000]/15 px-2 py-1 text-[10px] font-medium text-[#163E64]">{{ $document->status ?? 'draft' }}</span>
                                 </div>
 
                                 <dl class="space-y-1 text-xs text-gray-700">

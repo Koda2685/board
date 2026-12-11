@@ -10,16 +10,18 @@
         @endif
     </head>
     <body class="min-h-screen antialiased">
-        <div class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(249,115,22,0.12),transparent_28%),radial-gradient(circle_at_bottom_right,_rgba(15,23,42,0.12),transparent_30%)]">
+        <div class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(255,208,0,0.2),transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(22,62,100,0.35),transparent_32%),linear-gradient(180deg,_#163E64_0%,_#102d4b_100%)]">
             <header class="mx-auto max-w-6xl px-6 pt-0 pb-0">
                 <div class="mb-0 flex items-center justify-between gap-2">
                     <div class="-mt-2 mt-1 flex flex-col items-center leading-none">
-                        <img
-                            src="{{ asset('logo.png') }}"
-                            alt="Drivers United logo"
-                            style="width: 7rem !important; height: 7rem !important; object-fit: contain; display: block;"
-                            class="drop-shadow-[0_8px_16px_rgba(15,23,42,0.18)]"
-                        />
+                        <div class="flex h-24 w-24 items-center justify-center rounded-[1.15rem] bg-[#163E64] p-2 shadow-[0_12px_26px_rgba(22,62,100,0.25)] ring-2 ring-[#FFD000]/70">
+                            <img
+                                src="{{ asset('logo.png') }}"
+                                alt="Drivers United logo"
+                                style="width: 100% !important; height: 100% !important; object-fit: contain; display: block;"
+                                class="drop-shadow-[0_8px_16px_rgba(15,23,42,0.18)]"
+                            />
+                        </div>
                         <div class="mt-0 text-center leading-none">
                             <p class="text-[0.52rem] font-semibold uppercase tracking-[0.22em] text-[#163E64]">Drivers United</p>
                             <h1 class="text-base font-bold text-[#163E64]">Governance</h1>
@@ -63,17 +65,17 @@
                         </div>
 
                         <div id="overview" class="mt-10 grid gap-4 sm:grid-cols-3">
-                            <div class="rounded-2xl border border-slate-200 bg-white/80 p-4 shadow-sm">
-                                <div class="text-2xl font-black text-slate-900">24/7</div>
-                                <div class="mt-1 text-sm text-slate-600">Secure access</div>
+                            <div class="rounded-2xl border border-white/10 bg-white/8 p-4 shadow-sm backdrop-blur-sm">
+                                <div class="text-2xl font-black text-white">24/7</div>
+                                <div class="mt-1 text-sm text-slate-200">Secure access</div>
                             </div>
-                            <div class="rounded-2xl border border-slate-200 bg-white/80 p-4 shadow-sm">
-                                <div class="text-2xl font-black text-slate-900">100%</div>
-                                <div class="mt-1 text-sm text-slate-600">Document traceability</div>
+                            <div class="rounded-2xl border border-white/10 bg-white/8 p-4 shadow-sm backdrop-blur-sm">
+                                <div class="text-2xl font-black text-white">100%</div>
+                                <div class="mt-1 text-sm text-slate-200">Document traceability</div>
                             </div>
-                            <div class="rounded-2xl border border-slate-200 bg-white/80 p-4 shadow-sm">
-                                <div class="text-2xl font-black text-slate-900">Live</div>
-                                <div class="mt-1 text-sm text-slate-600">Governance updates</div>
+                            <div class="rounded-2xl border border-white/10 bg-white/8 p-4 shadow-sm backdrop-blur-sm">
+                                <div class="text-2xl font-black text-white">Live</div>
+                                <div class="mt-1 text-sm text-slate-200">Governance updates</div>
                             </div>
                         </div>
                     </div>

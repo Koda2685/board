@@ -13,16 +13,16 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-4">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-[#163E64]/10">
+                <div class="p-6 text-[#163E64]">
                     {{ __('Welcome, admin. Governance and platform controls are available.') }}
                 </div>
             </div>
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 space-y-3 text-gray-900">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg ring-1 ring-[#163E64]/10">
+                <div class="p-6 space-y-3 text-[#163E64]">
                     <h3 class="font-semibold text-lg">{{ __('Governance Console') }}</h3>
-                    <p class="text-sm text-gray-600">{{ __('Use the read-only governance UI to review documents and their audit records.') }}</p>
+                    <p class="text-sm text-slate-600">{{ __('Use the read-only governance UI to review documents and their audit records.') }}</p>
                     <a href="{{ route('admin.governance-documents.index') }}" class="inline-flex items-center rounded-md bg-[#163E64] px-4 py-2 text-sm font-semibold text-white hover:bg-[#112f4d]">
                         {{ __('Open Read-Only Governance View') }}
                     </a>
@@ -410,7 +410,7 @@
             const activateTab = (target) => {
                 buttons.forEach((button) => {
                     const isActive = button.dataset.tabTarget === target;
-                    button.classList.toggle('bg-[#FFF7C2]', isActive);
+                    button.classList.toggle('bg-[#FFD000]/15', isActive);
                     button.classList.toggle('border-[#163E64]', isActive);
                     button.classList.toggle('text-[#163E64]', isActive);
                     button.classList.toggle('shadow-sm', isActive);

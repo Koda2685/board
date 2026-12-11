@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="border-b border-[#163E64]/15 bg-white text-[#163E64] shadow-sm">
+<nav x-data="{ open: false }" class="border-b border-[#163E64]/15 bg-[#163E64] text-white shadow-sm">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-24">
@@ -12,7 +12,7 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden h-full items-center space-x-8 sm:-my-px sm:ms-4 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-[#163E64] hover:text-[#163E64] text-base font-semibold flex items-center h-full">
+                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-white hover:text-[#FFD000] text-base font-semibold flex items-center h-full">
                         {{ __('Dashboard') }}
                     </x-nav-link>
                 </div>
@@ -23,7 +23,7 @@
                 <div class="hidden sm:flex sm:items-center sm:ms-6">
                     <x-dropdown align="right" width="48">
                         <x-slot name="trigger">
-                            <button class="inline-flex items-center px-3 py-2 border border-white/15 bg-white/5 text-sm leading-4 font-medium rounded-md text-black hover:bg-white/10 focus:outline-none transition ease-in-out duration-150">
+                            <button class="inline-flex items-center px-3 py-2 border border-[#FFD000]/50 bg-white/5 text-sm leading-4 font-medium rounded-md text-white hover:bg-white/10 focus:outline-none transition ease-in-out duration-150">
                                 <div>{{ auth()->user()?->name ?? __('Guest') }}</div>
 
                                 <div class="ms-1">

@@ -3,11 +3,11 @@
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
     <div class="mb-4">
-        <a href="/" class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#163E64] shadow-sm transition hover:border-[#FFD000] hover:bg-[#FFF7C2] hover:text-[#163E64]">
+        <a href="/" class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#163E64] shadow-sm transition hover:border-[#FFD000] hover:bg-[#FFD000]/15 hover:text-[#163E64]">
             <span aria-hidden="true">←</span>
             <span>Back</span>
         </a>
-        <span class="mt-3 inline-flex items-center rounded-full border border-[#FFD000]/60 bg-[#FFF7C2] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#163E64]">Secure access</span>
+        <span class="mt-3 inline-flex items-center rounded-full border border-[#FFD000]/60 bg-[#FFD000]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#163E64]">Secure access</span>
         <h1 class="mt-3 text-xl font-black tracking-tight text-[#163E64]">{{ __('Welcome back') }}</h1>
         <p class="mt-1 text-sm text-slate-600">{{ __('Enter your account details to sign in.') }}</p>
     </div>
