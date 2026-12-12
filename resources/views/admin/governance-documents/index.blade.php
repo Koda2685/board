@@ -4,7 +4,7 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ __('Governance Documents') }}
             </h2>
-            <a href="{{ route('admin.dashboard') }}" class="text-sm text-[#163E64] hover:underline">{{ __('Back to Admin Dashboard') }}</a>
+            <a href="{{ route('admin.dashboard') }}" class="text-sm text-[#163E64] hover:underline">{{ __('Back to Governance Dashboard') }}</a>
         </div>
     </x-slot>
 
@@ -12,7 +12,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-4">
             <div class="rounded-lg border border-[#163E64]/15 bg-[#163E64] p-4 text-sm text-white shadow-[0_12px_30px_rgba(22,62,100,0.12)]">
                 <span class="mb-1 block text-xs font-semibold uppercase tracking-[0.18em] text-[#FFD000]">{{ __('Read only') }}</span>
-                <p class="text-white/90">{{ __('Read-only view: create, update, and delete actions are intentionally disabled.') }}</p>
+                <p class="text-white/90">{{ __('Read-only governance view: create, update, and delete actions are intentionally disabled.') }}</p>
             </div>
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">

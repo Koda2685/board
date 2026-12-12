@@ -15,16 +15,16 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-4">
             <div class="overflow-hidden rounded-xl bg-[#163E64] shadow-[0_12px_30px_rgba(22,62,100,0.12)] ring-1 ring-[#163E64]/10 sm:rounded-lg">
                 <div class="p-6 text-white">
-                    {{ __('Welcome, admin. Governance and platform controls are available.') }}
+                    {{ __('Welcome, admin. Governance and board controls are available.') }}
                 </div>
             </div>
 
             <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-[#163E64]/10 sm:rounded-lg">
                 <div class="space-y-3 p-6 text-[#163E64]">
                     <h3 class="text-lg font-semibold">{{ __('Governance Console') }}</h3>
-                    <p class="text-sm text-slate-600">{{ __('Use the read-only governance UI to review documents and their audit records.') }}</p>
+                    <p class="text-sm text-slate-600">{{ __('Use the read-only governance UI to review documents, board records, and audit trail information.') }}</p>
                     <a href="{{ route('admin.governance-documents.index') }}" class="inline-flex items-center rounded-md bg-[#FFD000] px-4 py-2 text-sm font-bold text-[#163E64] shadow-[0_10px_20px_rgba(255,208,0,0.2)] transition hover:bg-[#ffe04a]">
-                        {{ __('Open Read-Only Governance View') }}
+                        {{ __('Open Governance View') }}
                     </a>
                 </div>
             </div>
@@ -32,7 +32,7 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-4 sm:p-6">
                     <div class="mb-6 border-b border-gray-200">
-                        <nav class="flex flex-wrap gap-2" aria-label="Admin dashboard tabs">
+                        <nav class="flex flex-wrap gap-2" aria-label="Members dashboard tabs">
                             <button type="button" data-tab-target="overview" class="tab-button rounded-t-md border border-b-2 border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#FFD000]/40">
                                 {{ __('Overview') }}
                             </button>

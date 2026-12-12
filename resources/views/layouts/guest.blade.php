@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'Members Portal') }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -17,25 +17,25 @@
     <body class="min-h-screen overflow-y-auto font-sans text-slate-900 antialiased">
         <div class="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top_left,_rgba(255,208,0,0.2),transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(22,62,100,0.24),transparent_30%),linear-gradient(180deg,_#f8fafc_0%,_#edf5ff_100%)] px-4 py-0 sm:px-6">
             <div class="mx-auto w-full max-w-5xl">
-                <div class="mb-0 flex items-center justify-center">
-                    <a href="/" class="-mt-2 mt-1 flex flex-col items-center gap-0 text-center leading-none">
-                        <div class="flex h-24 w-24 items-center justify-center">
+                <div class="mx-auto w-full max-w-md overflow-hidden rounded-[1.5rem] border border-[#163E64]/10 bg-[#163E64] shadow-[0_18px_44px_rgba(22,62,100,0.12)]">
+                    <div class="border-b border-white/10 bg-[#163E64] px-5 py-5 sm:px-6">
+                        <a href="/" class="flex items-center justify-center gap-3 text-center text-white">
                             <img
                                 src="{{ asset('logo.png') }}"
                                 alt="Drivers United logo"
-                                style="width: 100% !important; height: 100% !important; object-fit: contain; display: block; background: transparent;"
-                                class="drop-shadow-[0_8px_16px_rgba(15,23,42,0.18)]"
+                                class="block object-contain"
+                                style="width: 5rem; height: auto; max-height: 5rem; display: block;"
                             />
-                        </div>
-                        <div>
-                            <div class="text-[0.5rem] font-semibold uppercase tracking-[0.22em] text-[#163E64]">Drivers United</div>
-                            <div class="text-sm font-black tracking-wide text-[#163E64]">Governance</div>
-                        </div>
-                    </a>
-                </div>
+                            <div class="text-left leading-tight">
+                                <div class="text-[0.55rem] font-semibold uppercase tracking-[0.25em] text-[#FFD000]">Drivers United</div>
+                                <div class="mt-1 text-base font-black tracking-wide text-white">Members Portal</div>
+                            </div>
+                        </a>
+                    </div>
 
-                <div class="mx-auto w-full max-w-md overflow-hidden rounded-[1.5rem] border border-[#163E64]/10 bg-white/95 px-5 py-4 shadow-[0_18px_44px_rgba(22,62,100,0.12)] backdrop-blur-sm sm:px-6">
-                    {{ $slot }}
+                    <div class="bg-white/95 px-5 py-4 backdrop-blur-sm sm:px-6">
+                        {{ $slot }}
+                    </div>
                 </div>
             </div>
         </div>

@@ -4,16 +4,16 @@
         <div class="flex justify-between h-24">
             <div class="flex items-center gap-3">
                 <!-- Logo -->
-                <div class="shrink-0 flex items-center h-full">
-                    <a href="{{ route('dashboard') }}" class="flex items-center h-full">
-                        <x-application-logo class="block rounded-xl bg-white/10 p-1 object-contain" />
+                <div class="shrink-0 flex items-center">
+                    <a href="{{ route('dashboard') }}" class="flex h-full items-center overflow-visible bg-transparent">
+                      <x-application-logo class="block h-16 w-auto max-w-none object-contain sm:h-20" />
                     </a>
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden h-full items-center space-x-8 sm:-my-px sm:ms-4 sm:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-white hover:text-[#FFD000] text-base font-semibold flex items-center h-full">
-                        {{ __('Dashboard') }}
+                        {{ __('Members Dashboard') }}
                     </x-nav-link>
                 </div>
             </div>
