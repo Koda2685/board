@@ -12,8 +12,13 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden h-full items-center space-x-8 sm:-my-px sm:ms-4 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-white hover:text-[#FFD000] text-base font-semibold flex items-center h-full">
-                        {{ __('Members Dashboard') }}
+                    @php
+                        $navLabel = auth()->check() && auth()->user()->is_admin ? __('Admin Dashboard') : __('Members Dashboard');
+                        $navRoute = auth()->check() && auth()->user()->is_admin ? route('admin.dashboard') : route('dashboard');
+                        $navActive = auth()->check() && auth()->user()->is_admin ? request()->routeIs('admin.dashboard') : request()->routeIs('dashboard');
+                    @endphp
+                    <x-nav-link :href="$navRoute" :active="$navActive" class="text-white hover:text-[#FFD000] text-base font-semibold flex items-center h-full">
+                        {{ $navLabel }}
                     </x-nav-link>
                 </div>
             </div>
