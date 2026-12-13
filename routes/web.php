@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminGovernanceViewController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DashboardGovernanceEntryController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BoardDashboardController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -31,7 +32,13 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
     Route::get('/governance-documents/{governanceDocument}/viewer', [AdminGovernanceViewController::class, 'viewer'])
         ->name('admin.governance-documents.viewer');
 });
-
+Route::middleware(['auth', 'verified', 'board'])
+    ->prefix('board')
+    ->name('board.')
+    ->group(function (): void {
+        Route::get('/dashboard', [BoardDashboardController::class, 'index'])
+            ->name('dashboard');
+    });
 Route::middleware(['auth', 'verified', 'admin'])
     ->prefix('admin')
     ->name('admin.')
