@@ -34,11 +34,14 @@ class DashboardController extends Controller
             | PostgreSQL integration state
             |--------------------------------------------------------------------------
             */
-            'operationalConnectionAvailable' => true,
-            'operationalProfileConnected' => false,
-            'operationalMessage' => null,
-
-            /*
+             'operationalConnectionAvailable' => true,
+             'operationalUserConnected' => false,
+             'driverProfileConnected' => false,
+             'coopMembershipConnected' => false,
+             'operationalProfileConnected' => false,
+             'operationalMessage' => null,
+             
+             /*
             |--------------------------------------------------------------------------
             | PostgreSQL member and driver information
             |--------------------------------------------------------------------------
@@ -79,9 +82,10 @@ class DashboardController extends Controller
         $email = trim((string) $member->email);
 
         if ($email === '') {
+            $dashboardData['operationalUserConnected'] = false;
             $dashboardData['operationalProfileConnected'] = false;
             $dashboardData['operationalMessage'] =
-                'Your account does not currently have an email address that can be used to connect your operational profile.';
+                'Your account does not currently have an email address that can be used to connect your operational account.';
 
             return view('dashboard', $dashboardData);
         }
@@ -102,12 +106,16 @@ class DashboardController extends Controller
                 ->first();
 
             if (! $operationalUser) {
+                $dashboardData['operationalUserConnected'] = false;
                 $dashboardData['operationalProfileConnected'] = false;
                 $dashboardData['operationalMessage'] =
-                    'Your operational profile is not yet connected. Your individual driver activity will appear here when your Drivers United operational account becomes available.';
+                    'Your operational account is not yet connected. Your individual driver activity will appear here when your Drivers United operational account becomes available.';
 
                 return view('dashboard', $dashboardData);
             }
+
+            $dashboardData['operationalUserConnected'] = true;
+            $dashboardData['operationalUser'] = $operationalUser;
 
             $driverId = (int) $operationalUser->id;
 
@@ -131,6 +139,33 @@ class DashboardController extends Controller
                 ->where('driverId', $driverId)
                 ->first();
 
+            $dashboardData['coopMembership'] = $coopMembership;
+            $dashboardData['driverProfile'] = $driverProfile;
+            $dashboardData['driverStatus'] = $driverStatus;
+
+            $dashboardData['driverProfileConnected'] = $driverProfile !== null;
+            $dashboardData['coopMembershipConnected'] = $coopMembership !== null;
+
+/*
+|--------------------------------------------------------------------------
+| Compatibility state
+|--------------------------------------------------------------------------
+|
+| The operational account itself is sufficient for individual analytics,
+| because Trip, DriverEarning and Payout all reference User.id.
+|
+*/
+$dashboardData['operationalProfileConnected'] = true;
+
+if (! $driverProfile) {
+    $dashboardData['operationalMessage'] =
+        'Your operational account is connected, but your driver profile is still pending.';
+} elseif (! $coopMembership) {
+    $dashboardData['operationalMessage'] =
+        'Your driver profile is connected. Your cooperative membership record is still pending.';
+} else {
+    $dashboardData['operationalMessage'] = null;
+}
             /*
             |--------------------------------------------------------------------------
             | Trip analytics
@@ -255,14 +290,6 @@ class DashboardController extends Controller
             | Send member-specific information to the dashboard
             |--------------------------------------------------------------------------
             */
-            $dashboardData['operationalProfileConnected'] = true;
-            $dashboardData['operationalMessage'] = null;
-
-            $dashboardData['operationalUser'] = $operationalUser;
-            $dashboardData['coopMembership'] = $coopMembership;
-            $dashboardData['driverProfile'] = $driverProfile;
-            $dashboardData['driverStatus'] = $driverStatus;
-
             $dashboardData['memberAnalytics'] = [
                 'totalTrips' => $totalTrips,
                 'completedTrips' => $completedTrips,

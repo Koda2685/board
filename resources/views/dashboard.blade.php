@@ -67,49 +67,88 @@
                 </div>
             </section>
 
-            {{-- Operational profile status --}}
-            @if (! $operationalConnectionAvailable)
+{{-- Operational account and profile status --}}
+@if (! $operationalConnectionAvailable)
 
-                <section class="rounded-[1.5rem] border border-amber-300 bg-amber-50 p-5 shadow-sm">
-                    <div class="flex gap-4">
-                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-200 font-black text-amber-900">
-                            !
-                        </div>
+    <section class="rounded-[1.5rem] border border-amber-300 bg-amber-50 p-5 shadow-sm">
+        <div class="flex gap-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-200 font-black text-amber-900">
+                !
+            </div>
 
-                        <div>
-                            <h3 class="font-black text-amber-950">
-                                Operational information temporarily unavailable
-                            </h3>
+            <div>
+                <h3 class="font-black text-amber-950">
+                    Operational information temporarily unavailable
+                </h3>
 
-                            <p class="mt-1 text-sm leading-6 text-amber-900/80">
-                                {{ $operationalMessage }}
-                            </p>
-                        </div>
-                    </div>
-                </section>
+                <p class="mt-1 text-sm leading-6 text-amber-900/80">
+                    {{ $operationalMessage }}
+                </p>
+            </div>
+        </div>
+    </section>
 
-            @elseif (! $operationalProfileConnected)
+@elseif (! $operationalUserConnected)
 
-                <section class="rounded-[1.5rem] border border-[#163E64]/15 bg-white p-5 shadow-sm">
-                    <div class="flex gap-4">
-                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFD000] font-black text-[#163E64]">
-                            i
-                        </div>
+    <section class="rounded-[1.5rem] border border-[#163E64]/15 bg-white p-5 shadow-sm">
+        <div class="flex gap-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFD000] font-black text-[#163E64]">
+                i
+            </div>
 
-                        <div>
-                            <h3 class="font-black text-[#163E64]">
-                                Operational profile not yet connected
-                            </h3>
+            <div>
+                <h3 class="font-black text-[#163E64]">
+                    Operational account not yet connected
+                </h3>
 
-                            <p class="mt-1 text-sm leading-6 text-slate-600">
-                                {{ $operationalMessage }}
-                            </p>
-                        </div>
-                    </div>
-                </section>
+                <p class="mt-1 text-sm leading-6 text-slate-600">
+                    {{ $operationalMessage }}
+                </p>
+            </div>
+        </div>
+    </section>
 
-            @endif
+@elseif (! $driverProfileConnected)
 
+    <section class="rounded-[1.5rem] border border-[#FFD000]/50 bg-[#FFD000]/10 p-5 shadow-sm">
+        <div class="flex gap-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFD000] font-black text-[#163E64]">
+                i
+            </div>
+
+            <div>
+                <h3 class="font-black text-[#163E64]">
+                    Driver profile pending
+                </h3>
+
+                <p class="mt-1 text-sm leading-6 text-[#163E64]/75">
+                    {{ $operationalMessage }}
+                </p>
+            </div>
+        </div>
+    </section>
+
+@elseif (! $coopMembershipConnected)
+
+    <section class="rounded-[1.5rem] border border-[#163E64]/15 bg-[#163E64]/5 p-5 shadow-sm">
+        <div class="flex gap-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#163E64] font-black text-[#FFD000]">
+                i
+            </div>
+
+            <div>
+                <h3 class="font-black text-[#163E64]">
+                    Cooperative membership record pending
+                </h3>
+
+                <p class="mt-1 text-sm leading-6 text-slate-600">
+                    {{ $operationalMessage }}
+                </p>
+            </div>
+        </div>
+    </section>
+
+@endif
 
             {{-- Membership --}}
             <section>
@@ -131,11 +170,11 @@
                             Membership status
                         </p>
 
-                        @if ($operationalProfileConnected && $coopMembership)
+                        @if ($coopMembershipConnected)
                             <p class="mt-4 text-2xl font-black text-white">
                                 {{ $coopMembership->membershipStatus ?? 'Not specified' }}
                             </p>
-                        @elseif ($operationalProfileConnected)
+                        @elseif ($operationalUserConnected)
                             <p class="mt-4 text-xl font-black text-white">
                                 Membership record pending
                             </p>
@@ -169,11 +208,11 @@
                             Driver status
                         </p>
 
-                        @if ($operationalProfileConnected && $driverStatus)
+                        @if ($driverStatus)
                             <p class="mt-4 text-2xl font-black text-[#163E64]">
                                 {{ $driverStatus->status ?? 'Not specified' }}
                             </p>
-                        @elseif ($operationalProfileConnected && $driverProfile)
+                        @elseif ($driverProfileConnected)
                             <p class="mt-4 text-xl font-black text-[#163E64]">
                                 Profile available
                             </p>
